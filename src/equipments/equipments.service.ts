@@ -7,8 +7,8 @@ export class EquipmentsService {
   private nextId = 11;
 
   findAll(
-    type: string | undefined,
-    status: string | undefined,
+    type: Equipment['type'] | undefined,
+    status: Equipment['status'] | undefined,
     page: number,
     limit: number,
   ) {
@@ -43,7 +43,8 @@ export class EquipmentsService {
   }
 
   create(input: Omit<Equipment, 'id'>): Equipment {
-    const item: Equipment = { id: this.nextId++, ...input };
+    // วาง id หลัง ...input เป็นด่านป้องกันชั้นที่สอง (Zod ตัด id ทิ้งอยู่แล้ว)
+    const item: Equipment = { ...input, id: this.nextId++ };
     this.items.push(item);
     return item;
   }

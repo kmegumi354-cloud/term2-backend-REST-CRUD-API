@@ -7,7 +7,7 @@ export class BookingsService {
   private nextId = 11;
 
   findAll(
-    room: string | undefined,
+    room: Booking['room'] | undefined,
     date: string | undefined,
     page: number,
     limit: number,
@@ -44,7 +44,8 @@ export class BookingsService {
   }
 
   create(input: Omit<Booking, 'id'>): Booking {
-    const item: Booking = { id: this.nextId++, ...input };
+    // วาง id หลัง ...input เป็นด่านป้องกันชั้นที่สอง (Zod ตัด id ทิ้งอยู่แล้ว)
+    const item: Booking = { ...input, id: this.nextId++ };
     this.items.push(item);
     return item;
   }

@@ -7,14 +7,14 @@ export class MenusService {
   private nextId = 11;
 
   findAll(
-    shop: string | undefined,
+    category: Menu['category'] | undefined,
     maxPrice: number | undefined,
     page: number,
     limit: number,
   ) {
     const filtered = this.items.filter(
       (m) =>
-        (shop === undefined || m.shop === shop) &&
+        (category === undefined || m.category === category) &&
         (maxPrice === undefined || m.price <= maxPrice),
     );
     const start = (page - 1) * limit;
@@ -46,7 +46,8 @@ export class MenusService {
   }
 
   create(input: Omit<Menu, 'id'>): Menu {
-    const item: Menu = { id: this.nextId++, ...input };
+    // วาง id หลัง ...input เป็นด่านป้องกันชั้นที่สอง (Zod ตัด id ทิ้งอยู่แล้ว)
+    const item: Menu = { ...input, id: this.nextId++ };
     this.items.push(item);
     return item;
   }
